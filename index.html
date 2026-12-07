@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE DA 2027 AI — Visual Hinglish Master Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-badge">AI</div>
+          <div>
+            <div class="brand-title">GATE DA 2027</div>
+            <div class="brand-sub">Visual Hinglish Notes</div>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Study Progress</span>
+          <strong id="progress-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="progress-count" class="progress-sub">0 / 6 modules revised</div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search topic, law, algo..." aria-label="Search notes" />
+      </div>
+
+      <nav id="nav-list" class="nav-list" aria-label="Modules"></nav>
+
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="btn-ghost full-width">🌙 Dark Mode</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div>
+            <div id="active-crumb" class="crumb">GATE DA 2027 • Section 7: Artificial Intelligence</div>
+            <h1 id="active-title" class="page-title">Loading...</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="mark-revised-btn" class="btn-outline">✓ Mark Revised</button>
+          <button id="jump-pyq-btn" class="btn-primary">PYQs & Quiz</button>
+        </div>
+      </header>
+
+      <div id="content-root" class="content-root"></div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
