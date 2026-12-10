@@ -17,7 +17,7 @@ export default {
       html: `
         <div class="walkthrough-card">
           <h4>📖 Socrates Argument: Propositional Logic Kahaan Fail Hota Hai</h4>
-          <div class="walkthrough-step"><strong>English argument:</strong> (1) Sabhi insaan mortal hain. (2) Socrates ek insaan hai. Isliye (3) Socrates mortal hai. Koi bhi samajhdaar insaan bolega ki ye argument bilkul sahi (valid) hai.</div>
+          <div class="walkthrough-step"><strong>English argument:</strong><ul class="point-list"><li>(1) Sabhi insaan mortal hain.</li><li>(2) Socrates ek insaan hai.</li><li>Isliye (3) Socrates mortal hai.</li></ul>Koi bhi samajhdaar insaan bolega ki ye argument bilkul sahi (valid) hai.</div>
           <div class="walkthrough-step"><strong>Propositional logic mein likho:</strong> p = "Sabhi insaan mortal hain", q = "Socrates insaan hai", r = "Socrates mortal hai". Teeno alag-alag sentences hain, toh teen alag letters. Argument ban gaya: premises p, q ⇒ conclusion r.</div>
           <div class="walkthrough-step"><strong>Module 1 wala test lagao:</strong> argument valid tab hai jab <code>(p ∧ q) → r</code> tautology ho. Row p = T, q = T, r = F lo: <code>(T ∧ T) → F = T → F = F</code>. Ek row mein False aa gaya, toh propositional logic ke hisaab se ye argument <strong>invalid</strong> hai.</div>
           <div class="walkthrough-step"><strong>Problem kya hai?</strong> Letters p, q, r ke beech koi connection nahi dikhta. "Socrates" word q aur r dono mein hai, "insaan" p aur q dono mein hai, par letters banate hi ye information kho gayi.</div>
@@ -55,7 +55,7 @@ export default {
       title: '2.2 Objects, Domain & Predicates (Predicate ≠ Proposition)',
       lec: 'Lectures 2–4',
       beginner: `<strong>🌱 Zero-to-Hero:</strong> Socho tum ek school ki baat kar rahe ho. School ke log (Ram, Sita, Amit...) <strong>objects</strong> hain. "Ram student hai", "Sita Ram ki dost hai" jaise statements in objects ke baare mein kuch bolte hain. FOL mein "___ student hai" ek <strong>predicate</strong> hai: ek khaali jagah wala sentence jismein object daalo toh T ya F nikalta hai. Jab tak khaali jagah bhari nahi, tab tak koi truth value nahi.`,
-      hinglish: `<strong>Teen basic shabd:</strong> (1) <strong>Object / constant</strong> = ek specific cheez (Ram, 5, Socrates). (2) <strong>Domain</strong> (universe of discourse) = un sabhi objects ka set jinke baare mein hum baat kar rahe hain. (3) <strong>Predicate</strong> = ek function jo object (ya objects) leta hai aur T/F deta hai. Variable (x, y, z) ek khaali jagah hai jismein domain ka koi bhi object aa sakta hai.`,
+      hinglish: `<strong>Teen basic shabd:</strong><ul class="point-list"><li>(1) <strong>Object / constant</strong> = ek specific cheez (Ram, 5, Socrates).</li><li>(2) <strong>Domain</strong> (universe of discourse) = un sabhi objects ka set jinke baare mein hum baat kar rahe hain.</li><li>(3) <strong>Predicate</strong> = ek function jo object (ya objects) leta hai aur T/F deta hai.</li></ul>Variable (x, y, z) ek khaali jagah hai jismein domain ka koi bhi object aa sakta hai.`,
       html: `
         <div class="grid-2">
           <div class="mini-card">
@@ -314,7 +314,7 @@ export default {
       title: '2.4 Quantifier Tricky Points: Non-Empty Domain, Vacuous Truth & Wrong Domain',
       lec: 'Lecture 10',
       beginner: `<strong>🌱 Zero-to-Hero:</strong> Teacher bolti hai "Jo bhi student 100 marks laayega use chocolate milegi." Kisi ne 100 nahi laaye. Kya teacher ne jhooth bola? Nahi! Promise toota tab hota jab koi 100 laata aur chocolate na milti. Isi ko <strong>vacuous truth</strong> kehte hain: "har A, B hai" sach hai jab koi A hai hi nahi. Is section mein aise 4 chhote par exam-favourite points hain.`,
-      hinglish: `<strong>Chaar points:</strong> (1) Domain hamesha non-empty, isliye <code>∀x P(x) → ∃x P(x)</code> valid hai. (2) Guard predicate kisi pe bhi True na ho toh <code>∀x (A(x) → B(x))</code> vacuously True. (3) Isliye <code>∀x (A(x) → B(x))</code> se <code>∃x (A(x) ∧ B(x))</code> nahi nikalta. (4) Same formula alag domain pe alag value de sakta hai, aur domain decide karta hai ki guard predicate chahiye ya nahi.`,
+      hinglish: `<strong>Chaar points:</strong><ul class="point-list"><li>(1) Domain hamesha non-empty, isliye <code>∀x P(x) → ∃x P(x)</code> valid hai.</li><li>(2) Guard predicate kisi pe bhi True na ho toh <code>∀x (A(x) → B(x))</code> vacuously True.</li><li>(3) Isliye <code>∀x (A(x) → B(x))</code> se <code>∃x (A(x) ∧ B(x))</code> nahi nikalta.</li><li>(4) Same formula alag domain pe alag value de sakta hai, aur domain decide karta hai ki guard predicate chahiye ya nahi.</li></ul>`,
       html: `
         <div class="mini-card">
             <h4>Pehle do shabd (formal definition 2.9 mein)</h4>
@@ -387,8 +387,8 @@ export default {
     {
       title: '2.5 English → FOL Translation: Pattern by Pattern (All, Some, No, Only, Except, Counting, Nested)',
       lec: 'Lectures 11–19, 28–29',
-      beginner: `<strong>🌱 Zero-to-Hero:</strong> Translation ek recipe ki tarah hai. Har English sentence mein do cheezein dhoondho: (1) <strong>kitno ki baat hai</strong> (sab? koi ek? koi nahi?) → quantifier; (2) <strong>kis group ki baat hai aur unke baare mein kya claim hai</strong> → guard aur claim. Phir 2.3 wala pairing rule lagao. Neeche ek-ek pattern ko example ke saath banayenge, aur last mein "apni translation check kaise karein" ka tarika.`,
-      hinglish: `<strong>6-step recipe:</strong> (1) Domain fix karo. (2) Predicates likho aur unka matlab (S(x) = x student hai...). (3) Quantifier word pakdo (all/every/each/any → ∀; some/a/at least one/there is → ∃; no/none/nobody → ¬∃ ya ∀...¬). (4) Guard (kis group pe claim) aur claim alag karo. (5) ∀ ke saath →, ∃ ke saath ∧. (6) Tiny domain pe test karo.`,
+      beginner: `<strong>🌱 Zero-to-Hero:</strong> Translation ek recipe ki tarah hai. Har English sentence mein do cheezein dhoondho:<ul class="point-list"><li>(1) <strong>kitno ki baat hai</strong> (sab? koi ek? koi nahi?) → quantifier;</li><li>(2) <strong>kis group ki baat hai aur unke baare mein kya claim hai</strong> → guard aur claim.</li></ul>Phir 2.3 wala pairing rule lagao. Neeche ek-ek pattern ko example ke saath banayenge, aur last mein "apni translation check kaise karein" ka tarika.`,
+      hinglish: `<strong>6-step recipe:</strong><ul class="point-list"><li>(1) Domain fix karo.</li><li>(2) Predicates likho aur unka matlab (S(x) = x student hai...).</li><li>(3) Quantifier word pakdo (all/every/each/any → ∀; some/a/at least one/there is → ∃; no/none/nobody → ¬∃ ya ∀...¬).</li><li>(4) Guard (kis group pe claim) aur claim alag karo.</li><li>(5) ∀ ke saath →, ∃ ke saath ∧.</li><li>(6) Tiny domain pe test karo.</li></ul>`,
       html: `
         <div class="mini-card">
           <h4>Is section ke predicates (domain = saare log/cheezein)</h4>
@@ -479,9 +479,9 @@ export default {
 
         <div class="mini-card">
           <h4>Pattern 7: Except</h4>
-          <p><strong>"All students except Ram passed."</strong> Normal English mein iska matlab do baatein: (i) Ram ke alawa har student pass hua, (ii) Ram pass nahi hua.</p>
+          <p><strong>"All students except Ram passed."</strong> Normal English mein iska matlab do baatein:</p><ul class="point-list"><li>(i) Ram ke alawa har student pass hua,</li><li>(ii) Ram pass nahi hua.</li></ul>
           <p><span class="formula-pill">∀x ((S(x) ∧ x ≠ Ram) → P(x)) ∧ ¬P(Ram)</span></p>
-          <p><strong>"All balls are round except rugby balls"</strong> (Rg(x) = rugby ball, Rd(x) = round; domain = balls): (i) non-rugby balls round hain, (ii) rugby balls round nahi.</p>
+          <p><strong>"All balls are round except rugby balls"</strong> (Rg(x) = rugby ball, Rd(x) = round; domain = balls):</p><ul class="point-list"><li>(i) non-rugby balls round hain,</li><li>(ii) rugby balls round nahi.</li></ul>
           <p><span class="formula-pill">∀x (¬Rg(x) → Rd(x)) ∧ ∀x (Rg(x) → ¬Rd(x))</span> ≡ <span class="formula-pill">∀x (Rd(x) ↔ ¬Rg(x))</span></p>
           <p>(Do ∀ ko ek mein milana 2.10 ka "∀ distributes over ∧" law hai; andar <code>(¬Rg → Rd) ∧ (Rg → ¬Rd)</code> = <code>(¬Rg → Rd) ∧ (Rd → ¬Rg)</code> = <code>Rd ↔ ¬Rg</code>, Module 1 se.)</p>
         </div>
@@ -495,7 +495,7 @@ export default {
           s4: <code>∀ball shape(ball, round) ⇒ ¬game(ball, rugby)</code><br/>
           "All balls are round except balls used in rugby" ke sahi representation kaunse hain? (A) s1 ∧ s3 (B) s1 ∧ s2 (C) s2 ∧ s3 (D) s3 ∧ s4</div>
           <div class="walkthrough-step"><strong>Notation samjho:</strong> Yahan <code>ball</code> variable ka naam hai (x ki jagah), aur <code>rugby</code>, <code>round</code> constants hain. Toh <code>game(ball, rugby)</code> asal mein Rg(ball) hai aur <code>shape(ball, round)</code> asal mein Rd(ball). Brackets nahi hain par intent hai ki ∀ poore implication pe laga hai. Short mein: s1: ∀(¬Rg → Rd), s2: ∀(¬Rd → Rg), s3: ∀(Rg → ¬Rd), s4: ∀(Rd → ¬Rg).</div>
-          <div class="walkthrough-step"><strong>Assertion ke do hisse (Pattern 7):</strong> (i) non-rugby ⇒ round = <strong>s1</strong>. (ii) rugby ⇒ not round = <strong>s3</strong>.</div>
+          <div class="walkthrough-step"><strong>Assertion ke do hisse (Pattern 7):</strong><ul class="point-list"><li>(i) non-rugby ⇒ round = <strong>s1</strong>.</li><li>(ii) rugby ⇒ not round = <strong>s3</strong>.</li></ul></div>
           <div class="walkthrough-step"><strong>Contrapositive (Module 1: a → b ≡ ¬b → ¬a):</strong><br/>
           • s1 = ¬Rg → Rd. Contrapositive: ¬Rd → ¬¬Rg = ¬Rd → Rg = <strong>s2</strong>. Toh s2 ≡ s1.<br/>
           • s3 = Rg → ¬Rd. Contrapositive: Rd → ¬Rg = <strong>s4</strong>. Toh s4 ≡ s3.<br/>
@@ -572,7 +572,7 @@ export default {
 
         <div class="walkthrough-card">
           <h4>📖 Apni Translation Check Kaise Karein (Tiny-Domain Method)</h4>
-          <div class="walkthrough-step"><strong>Method:</strong> (1) 2–4 objects ka chhota world banao jahan English sentence <em>sach</em> ho; dekho tumhara formula T aata hai ya nahi. (2) Ek world banao jahan sentence <em>jhooth</em> ho; formula F aana chahiye. Kisi bhi world mein mismatch = translation galat.</div>
+          <div class="walkthrough-step"><strong>Method:</strong><ul class="point-list"><li>(1) 2–4 objects ka chhota world banao jahan English sentence <em>sach</em> ho; dekho tumhara formula T aata hai ya nahi.</li><li>(2) Ek world banao jahan sentence <em>jhooth</em> ho; formula F aana chahiye.</li></ul>Kisi bhi world mein mismatch = translation galat.</div>
           <div class="walkthrough-step"><strong>Sentence:</strong> "Every student likes some teacher." Candidates:<br/>
           (i) <code>∀x (S(x) → ∃y (T(y) ∧ Likes(x, y)))</code><br/>
           (ii) <code>∀x ∀y ((S(x) ∧ T(y)) → Likes(x, y))</code><br/>
@@ -1013,7 +1013,7 @@ export default {
       title: '2.9 Validity & Satisfiability in FOL: Interpretations and Counter-Models',
       lec: 'Lectures 32–34',
       beginner: `<strong>🌱 Zero-to-Hero:</strong> Module 1 mein tautology check karna aasaan tha: saari rows ki truth table banao. FOL mein "row" ka matlab hai ek poori duniya: kaunsa domain, kaun kis predicate ko satisfy karta hai. Aisi duniyaon ki ginti infinite hai, toh table nahi bana sakte. Isliye do skills chahiye: <strong>invalid prove karne ke liye ek chhoti counter-duniya banao</strong>, aur <strong>valid prove karne ke liye general argument do</strong>.`,
-      hinglish: `<strong>Interpretation</strong> = ek "duniya" jo teen cheezein fix karti hai: (1) ek non-empty domain D, (2) har predicate ke liye kaunse objects/tuples pe woh True hai, (3) har constant kis object ka naam hai. Interpretation fix hote hi har closed formula T ya F ho jaata hai. <strong>Valid</strong> = har interpretation mein True (FOL ka "tautology"). <strong>Satisfiable</strong> = kam se kam ek interpretation mein True. <strong>Unsatisfiable</strong> = kisi mein True nahi. <strong>Invalid</strong> = valid nahi = kam se kam ek interpretation mein False.`,
+      hinglish: `<strong>Interpretation</strong> = ek "duniya" jo teen cheezein fix karti hai:<ul class="point-list"><li>(1) ek non-empty domain D,</li><li>(2) har predicate ke liye kaunse objects/tuples pe woh True hai,</li><li>(3) har constant kis object ka naam hai.</li></ul>Interpretation fix hote hi har closed formula T ya F ho jaata hai. <strong>Valid</strong> = har interpretation mein True (FOL ka "tautology"). <strong>Satisfiable</strong> = kam se kam ek interpretation mein True. <strong>Unsatisfiable</strong> = kisi mein True nahi. <strong>Invalid</strong> = valid nahi = kam se kam ek interpretation mein False.`,
       html: `
         <div class="grid-2">
           <div class="mini-card">
@@ -1332,7 +1332,7 @@ export default {
 
         <div class="walkthrough-card">
           <h4>📖 Proof 1: Socrates</h4>
-          <div class="walkthrough-step"><strong>Premises:</strong> (1) <code>∀x (Human(x) → Mortal(x))</code> (2) <code>Human(Socrates)</code>. <strong>Conclusion:</strong> <code>Mortal(Socrates)</code>.</div>
+          <div class="walkthrough-step"><strong>Premises:</strong><ul class="point-list"><li>(1) <code>∀x (Human(x) → Mortal(x))</code></li><li>(2) <code>Human(Socrates)</code>.</li></ul><strong>Conclusion:</strong> <code>Mortal(Socrates)</code>.</div>
           <div class="walkthrough-step">
             <div class="table-wrap"><table>
               <thead><tr><th>Step</th><th>Statement</th><th>Reason</th></tr></thead>

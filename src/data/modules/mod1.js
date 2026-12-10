@@ -66,7 +66,7 @@ export default {
             <text x="460" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">paradox</text>
             <text x="340" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">"Kya yeh Proposition hai?" — 2 sawaal poochho</text>
           </svg>
-          <div class="diagram-caption">Kisi bhi sentence pe bas 2 sawaal: (1) kya yeh kuch claim karta hai? (2) kya iski truth value exactly T ya F fixed hai? Dono ka jawab "Haan" ho tabhi proposition.</div>
+          <div class="diagram-caption">Kisi bhi sentence pe bas 2 sawaal:<ul class="point-list"><li>(1) kya yeh kuch claim karta hai?</li><li>(2) kya iski truth value exactly T ya F fixed hai?</li></ul>Dono ka jawab "Haan" ho tabhi proposition.</div>
         </div>
 
         <div class="walkthrough-card">
@@ -641,7 +641,7 @@ export default {
       title: '1.5 Propositional Formula, Well-Formed Formula, Precedence & Truth Table Banana',
       lec: 'Lectures 16–18',
       beginner: `<strong>🌱 Zero-to-Hero (Precedence Kyun?):</strong> Ab hum connectives ko jodkar bade expressions banayenge, jaise <code>¬p ∨ q ∧ r → s</code>. Maths mein <code>2 + 3 × 4</code> ka answer 14 hai (20 nahi), kyunki BODMAS kehta hai × pehle. Waise hi logic mein bhi ek fixed order chahiye, warna ek hi expression ke do matlab nikal aayenge. Is section mein: formula kya hai, sahi likha formula (WFF) kaun sa hai, kaunsa connective pehle lagta hai, aur kisi bhi formula ki truth table step-by-step kaise banaate hain.`,
-      hinglish: `<strong>Teen alag cheezein:</strong> (1) <strong>Propositional variable</strong> (p, q…) — ek khaali jagah jismein T ya F bhara ja sakta hai. (2) <strong>Propositional formula</strong> — variables, connectives aur brackets se bana expression, jaise <code>(p ∧ q) → ¬r</code>. Formula ki apni koi fixed truth value nahi hoti. (3) Jab har variable ko ek value (T/F) de dete hain, tab formula ki ek truth value nikalti hai. Har variable ko value dene ke ek tareeke ko <strong>assignment</strong> (ya <strong>interpretation</strong>) kehte hain — truth table ki <strong>ek row = ek assignment</strong>.`,
+      hinglish: `<strong>Teen alag cheezein:</strong><ul class="point-list"><li>(1) <strong>Propositional variable</strong> (p, q…) — ek khaali jagah jismein T ya F bhara ja sakta hai.</li><li>(2) <strong>Propositional formula</strong> — variables, connectives aur brackets se bana expression, jaise <code>(p ∧ q) → ¬r</code>. Formula ki apni koi fixed truth value nahi hoti.</li><li>(3) Jab har variable ko ek value (T/F) de dete hain, tab formula ki ek truth value nikalti hai. Har variable ko value dene ke ek tareeke ko <strong>assignment</strong> (ya <strong>interpretation</strong>) kehte hain — truth table ki <strong>ek row = ek assignment</strong>.</li></ul>`,
       html: `
         <div class="grid-2">
           <div class="mini-card">
@@ -1234,7 +1234,7 @@ export default {
     {
       title: '1.9 English → Logic Translation & "Unless" Ka Asli Matlab',
       lec: 'Lectures 25–26',
-      beginner: `<strong>🌱 Zero-to-Hero (Kyun?):</strong> GATE mein aksar English sentence diya hota hai aur poochha jaata hai "iska sahi logical form kaunsa hai?". Isme do kaam hain: (1) sentence ko atomic hisson mein todna, (2) har jodne wale shabd ka sahi connective lagana. "and", "or", "if" toh aasaan hain — sabse zyada galti <strong>"unless"</strong>, "only if" aur "not otherwise" mein hoti hai.`,
+      beginner: `<strong>🌱 Zero-to-Hero (Kyun?):</strong> GATE mein aksar English sentence diya hota hai aur poochha jaata hai "iska sahi logical form kaunsa hai?". Isme do kaam hain:<ul class="point-list"><li>(1) sentence ko atomic hisson mein todna,</li><li>(2) har jodne wale shabd ka sahi connective lagana.</li></ul>"and", "or", "if" toh aasaan hain — sabse zyada galti <strong>"unless"</strong>, "only if" aur "not otherwise" mein hoti hai.`,
       hinglish: `<strong>"Unless" ka rule:</strong> "<strong>p unless q</strong>" ka matlab hai "<strong>agar q nahi, toh p</strong>" ⇒ <code>¬q → p</code> ≡ <code>q ∨ p</code> ≡ <code>p ∨ q</code>. Yaani <strong>unless = OR</strong>. (Yahan <code>¬q → p ≡ ¬¬q ∨ p</code> 1.7 ke rule <code>A → B ≡ ¬A ∨ B</code> se aaya, aur ¬¬q = q.)`,
       html: `
         <div class="walkthrough-card">
@@ -1313,7 +1313,7 @@ export default {
 
         <div class="walkthrough-card">
           <h4>🎯 GATE DA 2026 Q.38 (2 marks, MCQ) — Fully Solved</h4>
-          <div class="walkthrough-step"><strong>Question (apne shabdon mein):</strong> Ek Creative (C) insaan Succeed (S) karega agar woh Disciplined (D) bhi ho, warna succeed nahi karega. Statements: (i) <code>C ∧ S ⇔ D</code> &nbsp; (ii) <code>C ⇒ (S ⇔ D)</code> &nbsp; (iii) <code>C ⇔ ((D ⇒ S) ∨ ¬S)</code>. Kaunsa sahi hai? (A) (i) aur (ii) dono (B) sirf (ii) (C) (ii) aur (iii) dono (D) sirf (iii). (Yaad: ⇒ = →, ⇔ = ↔.)</div>
+          <div class="walkthrough-step"><strong>Question (apne shabdon mein):</strong> Ek Creative (C) insaan Succeed (S) karega agar woh Disciplined (D) bhi ho, warna succeed nahi karega. Statements:<ul class="point-list"><li>(i) <code>C ∧ S ⇔ D</code></li><li>(ii) <code>C ⇒ (S ⇔ D)</code></li><li>(iii) <code>C ⇔ ((D ⇒ S) ∨ ¬S)</code>.</li></ul>Kaunsa sahi hai? (A) (i) aur (ii) dono (B) sirf (ii) (C) (ii) aur (iii) dono (D) sirf (iii). (Yaad: ⇒ = →, ⇔ = ↔.)</div>
           <div class="walkthrough-step"><strong>Step 1 — Sentence ko todo:</strong> Poori baat <em>sirf creative insaan</em> ke baare mein hai ⇒ main connective: <code>C → (…)</code>.<br/>
           • "succeed karega agar disciplined" ⇒ "if" ke baad D ⇒ <code>D → S</code>.<br/>
           • "warna succeed nahi karega" (not otherwise) ⇒ <code>¬D → ¬S</code>, jo 1.8 ke contrapositive se <code>S → D</code> hai.<br/>
@@ -1860,7 +1860,7 @@ export default {
           </table>
         </div>
       `,
-      trap: `Exam se pehle 5 cheezein: (1) <code>p → q</code> sirf T→F pe False. (2) "p only if q" = p → q. (3) Unless = OR. (4) NAND/NOR associative nahi. (5) <code>(p ∧ q) → r ≡ (p → r) ∨ (q → r)</code>.`
+      trap: `Exam se pehle 5 cheezein:<ul class="point-list"><li>(1) <code>p → q</code> sirf T→F pe False.</li><li>(2) "p only if q" = p → q.</li><li>(3) Unless = OR.</li><li>(4) NAND/NOR associative nahi.</li><li>(5) <code>(p ∧ q) → r ≡ (p → r) ∨ (q → r)</code>.</li></ul>`
     }
   ]
 };

@@ -484,7 +484,7 @@ button {
   font-weight: 700;
 }
 
-.mini-card p, .mini-card ul {
+.mini-card p, .mini-card ul, .mini-card .mini-text {
   margin: 0;
   font-size: 13px;
   color: var(--text-muted);
@@ -919,3 +919,18 @@ tr:last-child td { border-bottom: none; }
   padding-left: 10px;
   border-left: 2px solid var(--border);
 }
+
+/* Inline enumerations (1) (2) ... shown as one point per line */
+ul.point-list,
+.mini-card ul.point-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 6px 0 8px;
+}
+ul.point-list > li {
+  margin: 4px 0;
+  padding-left: 1.9em;
+  text-indent: -1.9em;
+}
+.mini-card p + ul.point-list,
+.mini-card ul.point-list + p { margin-top: 6px; }

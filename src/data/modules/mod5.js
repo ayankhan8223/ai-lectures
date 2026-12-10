@@ -7,7 +7,7 @@ export default {
   pyqWeight: 'Marks: 2024 → 1 · 2025 → 2 · 2026 → 1',
   intuition: `Chess ya Tic-Tac-Toe jaise games mein tum akele nahi ho — saamne ek opponent hai jo tumhe harana chahta hai. Tum (<strong>MAX</strong>) final score bada karna chahte ho, opponent (<strong>MIN</strong>) usi score ko chhota. <strong>Minimax</strong> maan ke chalta hai ki opponent kabhi galti nahi karega, aur har move ka "worst case" nikaal ke sabse achha worst case chunta hai. <strong>Alpha-Beta pruning</strong> wahi exact answer deta hai, bas un branches ko dekhta hi nahi jo answer badal hi nahi sakti.`,
   memoryTrick: `<strong>α = MAX ka floor</strong> ("kam se kam itna pakka", starts −∞, sirf MAX node pe badhta hai). <strong>β = MIN ka ceiling</strong> ("isse zyada nahi dunga", starts +∞, sirf MIN node pe ghatta hai). <strong>α, β neeche jaate hain; values upar aati hain.</strong> Prune jab <strong>α ≥ β</strong> (equality pe bhi!). Best ordering: O(b<sup>m/2</sup>).`,
-  examApproach: `(1) Har level pe MAX/MIN likho. (2) <strong>Left-to-right DFS</strong> chalo, har node pe (α, β) likhte jao. (3) Har child ke return hone ke baad update karo (MAX → α, MIN → β) aur turant check karo <strong>α ≥ β?</strong> (4) Range questions mein inequality banao — equality prune karti hai, isliye finite end pe <strong>closed bracket</strong>. (5) "Best move" pucha hai ya "value" — dhyan se padho.`,
+  examApproach: `<ul class="point-list"><li>(1) Har level pe MAX/MIN likho.</li><li>(2) <strong>Left-to-right DFS</strong> chalo, har node pe (α, β) likhte jao.</li><li>(3) Har child ke return hone ke baad update karo (MAX → α, MIN → β) aur turant check karo <strong>α ≥ β?</strong></li><li>(4) Range questions mein inequality banao — equality prune karti hai, isliye finite end pe <strong>closed bracket</strong>.</li><li>(5) "Best move" pucha hai ya "value" — dhyan se padho.</li></ul>`,
   labId: 'lab-alphabeta',
   sections: [
     // =====================================================================
@@ -588,7 +588,7 @@ export default {
         </div>
         <div class="mini-card">
           <h4>😰 Problem: O(b<sup>m</sup>) bahut bada hai</h4>
-          <p>Tic-Tac-Toe chhota hai (9! = 362,880 se kam move sequences), par chess mein b ≈ 35 aur ek game lagbhag 100 ply → 35<sup>100</sup> ≈ 10<sup>154</sup> nodes. Itna koi computer nahi dekh sakta. Do upaay: (1) <strong>Alpha-Beta pruning</strong> (5.3) — bekaar branches skip; (2) depth limit pe ruk ke andaze se score dena (neeche, optional).</p>
+          <p>Tic-Tac-Toe chhota hai (9! = 362,880 se kam move sequences), par chess mein b ≈ 35 aur ek game lagbhag 100 ply → 35<sup>100</sup> ≈ 10<sup>154</sup> nodes. Itna koi computer nahi dekh sakta. Do upaay:</p><ul class="point-list"><li>(1) <strong>Alpha-Beta pruning</strong> (5.3) — bekaar branches skip;</li><li>(2) depth limit pe ruk ke andaze se score dena (neeche, optional).</li></ul>
           <p><span class="badge warn">OPTIONAL</span> <strong>Depth-limited minimax:</strong> real programs ek fixed depth pe ruk jaate hain aur wahan <code>UTILITY</code> ki jagah ek <strong>evaluation function</strong> <code>EVAL(s)</code> lagate hain (e.g. chess mein material count: queen = 9, rook = 5…). Yeh Module 4 ke heuristic jaisa andaza hai. GATE mein usually leaves ki values di hoti hain, toh yeh sirf concept ke liye hai.</p>
         </div>
 
@@ -744,7 +744,7 @@ export default {
 </svg>
             <div class="diagram-caption">Solved: green leaves = har MIN node ka chuna hua minimum; green edge = MAX ki best strategy 2.</div>
           </div>
-          <div class="walkthrough-step"><strong>Answer: 2.</strong> Do traps: (i) root ki <em>value</em> 1 hai, par pucha <em>strategy</em> hai → 2. (Value "1" aur strategy "1" same dikhte hain — jaldi mein 1 likhna galat hoga.) (ii) Greedy soch: sabse bada leaf 8 strategy 1 mein hai → par MIN wahan −1 dega.</div>
+          <div class="walkthrough-step"><strong>Answer: 2.</strong> Do traps:<ul class="point-list"><li>(i) root ki <em>value</em> 1 hai, par pucha <em>strategy</em> hai → 2. (Value "1" aur strategy "1" same dikhte hain — jaldi mein 1 likhna galat hoga.)</li><li>(ii) Greedy soch: sabse bada leaf 8 strategy 1 mein hai → par MIN wahan −1 dega.</li></ul></div>
         </div>
         <p><strong>🎯 Takeaway:</strong> Minimax = leaves se upar, MIN pe min, MAX pe max; DFS ki tarah chalta hai; time O(b<sup>m</sup>), space O(bm); value MAX ke liye guaranteed minimum hai.</p>
       `,
@@ -1556,7 +1556,7 @@ export default {
         </div>
         <p><strong>🎯 Takeaway:</strong> Har GATE α-β question ek hi engine hai: left-to-right DFS + (α, β) neeche + values upar + har update pe α ≥ β. Range questions = wahi condition, inequality form mein, closed bracket ke saath.</p>
       `,
-      trap: `<strong>Range questions mein:</strong> (1) equality include karo → closed bracket; (2) prune hone wale leaf ki apni value (jaise Tree-1 ka "1") ka condition mein koi role nahi; (3) agar variable pehle wale subtree mein hai (jaise y), toh pehle uska effect α pe nikalo — min(5, y) — phir inequality lagao.`
+      trap: `<strong>Range questions mein:</strong><ul class="point-list"><li>(1) equality include karo → closed bracket;</li><li>(2) prune hone wale leaf ki apni value (jaise Tree-1 ka "1") ka condition mein koi role nahi;</li><li>(3) agar variable pehle wale subtree mein hai (jaise y), toh pehle uska effect α pe nikalo — min(5, y) — phir inequality lagao.</li></ul>`
     },
     // =====================================================================
     {

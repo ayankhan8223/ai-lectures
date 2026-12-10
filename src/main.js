@@ -256,11 +256,11 @@ function renderModule(modId) {
       <div class="grid-2">
         <div class="mini-card" style="border-left:4px solid #7c3aed;">
           <h4>🧠 Memory Trick (Exam Shortcut)</h4>
-          <p>${mod.memoryTrick}</p>
+          <div class="mini-text">${mod.memoryTrick}</div>
         </div>
         <div class="mini-card" style="border-left:4px solid #059669;">
           <h4>🎯 GATE Exam Approach (How to Solve Fast)</h4>
-          <p>${mod.examApproach}</p>
+          <div class="mini-text">${mod.examApproach}</div>
         </div>
       </div>
     ` : ''}

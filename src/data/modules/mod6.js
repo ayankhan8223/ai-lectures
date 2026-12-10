@@ -7,7 +7,7 @@ export default {
   pyqWeight: 'Marks: 2024 → 0 · 2025 → 1 · 2026 → 0',
   intuition: `Network ban gaya (Module 3) — ab usse sawal puchna hai: "Evidence E = e dekh liya, ab Query Q ki probability kya hai?" Yani P(Q | e). Exact answer chahiye toh <strong>Enumeration</strong> (seedha formula) ya <strong>Variable Elimination</strong> (smart, tables store karke). Network bahut bada ho toh <strong>Sampling</strong> (simulation chala ke count karo) — Prior, Rejection, Likelihood Weighting, Gibbs. Is module mein EK hi network aur EK hi query pe saare methods chalayenge: exact answer 0.708, aur sampling ke estimates usi ke paas aate dikhenge.`,
   memoryTrick: `Inference formula: <strong>"α × Sum over Hidden × Product of CPTs"</strong>. VE = <strong>R-M-S-N</strong>: Restrict → Multiply → Sum-out → Normalize. Sampling = <strong>P-R-L-G</strong>: Prior → Rejection (phenko) → Likelihood Weighting (weight do) → Gibbs (Markov Blanket se ek-ek badlo). Exact = sirf <strong>Enumeration + VE</strong>; baaki sab Approximate.`,
-  examApproach: `MSQ mein pehle Exact vs Approximate alag karo (Enumeration &amp; VE exact; saare sampling methods approximate). Numerical mein: (1) Q, E, H likho, (2) jo variables Q/E ke ancestor nahi hain unhe hata do, (3) har hidden combination ka product of CPTs nikalo ya VE se factors banao, (4) end mein <strong>normalize</strong> karna mat bhoolo. Sampling numerical mein: Rejection = kept samples mein ratio; Likelihood Weighting = weights ka ratio; Gibbs = P(X | Markov Blanket) ∝ P(X | parents) × Π P(child | uske parents).`,
+  examApproach: `MSQ mein pehle Exact vs Approximate alag karo (Enumeration &amp; VE exact; saare sampling methods approximate). Numerical mein:<ul class="point-list"><li>(1) Q, E, H likho,</li><li>(2) jo variables Q/E ke ancestor nahi hain unhe hata do,</li><li>(3) har hidden combination ka product of CPTs nikalo ya VE se factors banao,</li><li>(4) end mein <strong>normalize</strong> karna mat bhoolo.</li></ul>Sampling numerical mein: Rejection = kept samples mein ratio; Likelihood Weighting = weights ka ratio; Gibbs = P(X | Markov Blanket) ∝ P(X | parents) × Π P(child | uske parents).`,
   sections: [
     {
       title: '6.1 Inference Kya Hai? Query, Evidence, Hidden Variables & Normalisation (α)',
@@ -168,7 +168,7 @@ export default {
       title: '6.2 Exact Inference by Enumeration (Lecture 26)',
       lec: 'Lecture 26',
       beginner: `<strong>🌱 Zero-to-Hero (Enumeration = Sab Kuch Gin Lo):</strong> Enumeration ka matlab hai "har possibility ko ek-ek karke likh do". Master formula mein hidden variables ki har combination ke liye ek term hai; har term CPTs ka product hai. Toh bas saare terms calculate karo, jodo, aur normalise karo. Simple hai, galti ki gunjaish kam hai — par variables badhte hi terms exponentially badh jaate hain (2 hidden binary variables = 4 terms, 30 hidden = 1 billion+ terms!).`,
-      hinglish: `<strong>Recipe (4 steps):</strong> (1) Master formula likho: <code>P(Q | e) = α ∑<sub>h</sub> P(Q, e, h)</code>. (2) BN factorisation se har <code>P(Q, e, h)</code> ko CPT entries ke product mein todo. (3) Q ki har value ke liye har hidden combination ka product ek table mein nikalo aur jodo. (4) Normalise karo. Yeh method <strong>exact</strong> hai — jo answer aata hai woh bilkul sahi probability hai, koi approximation nahi.`,
+      hinglish: `<strong>Recipe (4 steps):</strong><ul class="point-list"><li>(1) Master formula likho: <code>P(Q | e) = α ∑<sub>h</sub> P(Q, e, h)</code>.</li><li>(2) BN factorisation se har <code>P(Q, e, h)</code> ko CPT entries ke product mein todo.</li><li>(3) Q ki har value ke liye har hidden combination ka product ek table mein nikalo aur jodo.</li><li>(4) Normalise karo.</li></ul>Yeh method <strong>exact</strong> hai — jo answer aata hai woh bilkul sahi probability hai, koi approximation nahi.`,
       html: `
         <div class="walkthrough-card">
           <h4>📖 Step 1 &amp; 2: Running Query Ka Formula Likho aur Factorise Karo</h4>
@@ -384,7 +384,7 @@ export default {
           <h4>📖 The VE Algorithm (step by step)</h4>
           <div class="walkthrough-step"><strong>Step 1 — Factors banao + Restrict:</strong> har CPT ko factor banao; jis factor mein evidence variable hai use restrict karo.</div>
           <div class="walkthrough-step"><strong>Step 2 — Order chuno:</strong> hidden variables ka ek elimination order decide karo (jaise S, phir C).</div>
-          <div class="walkthrough-step"><strong>Step 3 — Har hidden variable H ke liye (order mein):</strong> (a) jitne factors mein H hai, sab ko <em>multiply</em> karo; (b) result se H ko <em>sum-out</em> karo; (c) purane factors hata ke naya factor list mein daal do. Jin factors mein H nahi hai unhe chhuo mat.</div>
+          <div class="walkthrough-step"><strong>Step 3 — Har hidden variable H ke liye (order mein):</strong><ul class="point-list"><li>(a) jitne factors mein H hai, sab ko <em>multiply</em> karo;</li><li>(b) result se H ko <em>sum-out</em> karo;</li><li>(c) purane factors hata ke naya factor list mein daal do.</li></ul>Jin factors mein H nahi hai unhe chhuo mat.</div>
           <div class="walkthrough-step"><strong>Step 4 — Bache factors multiply:</strong> ab saare factors sirf query variable pe hain; unhe multiply karo.</div>
           <div class="walkthrough-step"><strong>Step 5 — Normalise:</strong> total se divide karo ⇒ P(Q | e).</div>
         </div>
@@ -676,7 +676,7 @@ export default {
       title: '6.4 Approximate Inference: Prior Sampling & Rejection Sampling (Lecture 28)',
       lec: 'Lecture 28',
       beginner: `<strong>🌱 Zero-to-Hero (Sampling Kyun?):</strong> Exact inference general network pe NP-hard hai. Toh ek alag soch: probability <em>calculate</em> mat karo, use <em>simulate</em> karo. Jaise kisi sikke ki P(Heads) nikalni ho toh formula ke bajaye 10,000 baar uchhaal ke dekho kitni baar Heads aaya. Waise hi network ko "chala ke" bahut saari random duniyaein (samples) banao, aur gino ki kitni duniyaon mein barish hui. Is approach ko <strong>Monte Carlo</strong> method kehte hain (random numbers se answer approximate karna). Answer approximate hoga, par samples badhao toh exact ke kareeb aata jaayega.`,
-      hinglish: `<strong>Do methods:</strong> (1) <strong>Prior (Direct) Sampling</strong> — topological order mein har variable ko uski CPT se randomly choose karo; ek poora assignment = ek sample. Isse koi bhi P(x) estimate kar sakte ho (count / N). (2) <strong>Rejection Sampling</strong> — conditional P(Q | e) ke liye: prior samples banao, jo evidence se match nahi karte unhe <strong>phenk do (reject)</strong>, bache hue samples mein Q count karo. Problem: agar P(e) chhota hai toh lagbhag saare samples phenk diye jaate hain.`,
+      hinglish: `<strong>Do methods:</strong><ul class="point-list"><li>(1) <strong>Prior (Direct) Sampling</strong> — topological order mein har variable ko uski CPT se randomly choose karo; ek poora assignment = ek sample. Isse koi bhi P(x) estimate kar sakte ho (count / N).</li><li>(2) <strong>Rejection Sampling</strong> — conditional P(Q | e) ke liye: prior samples banao, jo evidence se match nahi karte unhe <strong>phenk do (reject)</strong>, bache hue samples mein Q count karo. Problem: agar P(e) chhota hai toh lagbhag saare samples phenk diye jaate hain.</li></ul>`,
       html: `
         <div class="grid-2">
           <div class="mini-card">
@@ -780,7 +780,7 @@ export default {
 
         <div class="walkthrough-card">
           <h4>📖 Rejection Sampling on the Running Query P(R | W = T)</h4>
-          <div class="walkthrough-step"><strong>Algorithm:</strong> (1) Prior samples banao. (2) Jo sample evidence se match nahi karta (yahan W ≠ T) use <strong>reject</strong> karo. (3) Bache samples mein Q ki values gino aur normalise karo: <code>P̂(Q = q | e) = N(q, e) / N(e)</code>.</div>
+          <div class="walkthrough-step"><strong>Algorithm:</strong><ul class="point-list"><li>(1) Prior samples banao.</li><li>(2) Jo sample evidence se match nahi karta (yahan W ≠ T) use <strong>reject</strong> karo.</li><li>(3) Bache samples mein Q ki values gino aur normalise karo: <code>P̂(Q = q | e) = N(q, e) / N(e)</code>.</li></ul></div>
           <div class="walkthrough-step"><strong>Upar ki table:</strong> W = F wale samples 5, 8, 10 reject. Kept = {1, 2, 3, 4, 6, 7, 9} = <strong>7 samples</strong>.</div>
           <div class="walkthrough-step"><strong>Kept mein R = T:</strong> samples 1, 3, 4, 6, 9 = 5. R = F: samples 2, 7 = 2.</div>
           <div class="walkthrough-step"><span class="formula-pill">P̂(R = T | W = T) = 5 / 7 ≈ 0.714</span> &nbsp; (exact 0.708 — 10 samples ke liye kaafi paas, thodi kismat bhi).</div>
